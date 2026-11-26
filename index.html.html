@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADA Choose | GPA Calculator</title>
+    <style>
+      :root {
+        --burgundy: #96334f;
+        --burgundy-dark: #78263e;
+        --teal: #246477;
+        --teal-dark: #174b5c;
+        --cream: #f8f5ee;
+        --paper: #fffdf8;
+        --navy: #17384a;
+        --muted: #687780;
+        --line: #e6ded5;
+        --rose: #f5e8e9;
+        --aqua: #e8f0f1;
+        --shadow: 0 12px 34px rgba(32, 51, 60, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--navy);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        background: rgba(255, 253, 248, 0.94);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(12px);
+      }
+      .nav {
+        max-width: 1180px;
+        margin: auto;
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .logo {
+        width: 46px;
+        height: 46px;
+        border: 2px solid var(--teal);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--burgundy);
+        font-size: 20px;
+        position: relative;
+      }
+      .logo:after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 5px;
+        border-top: 2px solid var(--teal);
+        border-bottom: 2px solid var(--teal);
+        bottom: 5px;
+      }
+      .brand span span {
+        color: var(--burgundy);
+      }
+      .navtag {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--teal);
+        font-weight: 700;
+      }
+      main {
+        max-width: 1180px;
+        margin: 34px auto 70px;
+        padding: 0 22px;
+      }
+      .hero {
+        border-radius: 22px;
+        padding: 30px 34px;
+        background: linear-gradient(
+          112deg,
+          rgba(150, 51, 79, 0.97),
+          rgba(120, 38, 62, 0.96) 52%,
+          rgba(36, 100, 119, 0.98)
+        );
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        border-radius: 50%;
+        right: -65px;
+        top: -165px;
+        box-shadow:
+          0 0 0 28px rgba(255, 255, 255, 0.035),
+          0 0 0 58px rgba(255, 255, 255, 0.025);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        font-weight: 700;
+      }
+      h1 {
+        font:
+          700 clamp(30px, 4vw, 43px)/1.1 Georgia,
+          serif;
+        margin: 10px 0;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 680px;
+        color: #f7e9e9;
+        line-height: 1.6;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+        gap: 22px;
+        margin-top: 24px;
+        align-items: start;
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 23px;
+      }
+      .panel h2 {
+        font:
+          700 23px Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+      .sub {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 0 0 20px;
+      }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+      .pill {
+        background: var(--aqua);
+        color: var(--teal-dark);
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      .fields-head,
+      .course-row {
+        display: grid;
+        grid-template-columns:
+          minmax(115px, 1.35fr) 105px minmax(105px, 1fr)
+          90px 36px;
+        gap: 9px;
+        align-items: center;
+      }
+      .fields-head {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--muted);
+        font-weight: 800;
+        padding: 0 2px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      .course-row {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee8e0;
+      }
+      input,
+      select {
+        width: 100%;
+        border: 1px solid #dcd5cd;
+        background: #fffefa;
+        border-radius: 10px;
+        padding: 11px 10px;
+        color: var(--navy);
+        font: inherit;
+        font-size: 13px;
+        min-width: 0;
+        outline: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(36, 100, 119, 0.11);
+      }
+      .grade-cell {
+        font-weight: 800;
+        text-align: center;
+        color: var(--teal-dark);
+      }
+      .score-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .score-wrap select {
+        padding: 6px 7px;
+        font-size: 11px;
+      }
+      .remove {
+        border: 0;
+        background: #f6e9eb;
+        color: var(--burgundy);
+        height: 34px;
+        width: 34px;
+        border-radius: 9px;
+        font-size: 19px;
+        cursor: pointer;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 17px;
+      }
+      button {
+        cursor: pointer;
+        font: inherit;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-size: 13px;
+        font-weight: 750;
+      }
+      .primary {
+        background: var(--burgundy);
+        color: white;
+      }
+      .primary:hover {
+        background: var(--burgundy-dark);
+      }
+      .secondary {
+        background: var(--aqua);
+        color: var(--teal-dark);
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--muted);
+      }
+      .result {
+        background: linear-gradient(145deg, #f5e8e9, #edf3f2);
+        border: 1px solid #e7dadd;
+        border-radius: 17px;
+        padding: 22px;
+        margin-bottom: 16px;
+      }
+      .result-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .big {
+        font:
+          700 52px/1 Georgia,
+          serif;
+        color: var(--burgundy);
+        margin: 10px 0 5px;
+      }
+      .result-note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .stat b {
+        display: block;
+        font:
+          700 22px Georgia,
+          serif;
+        color: var(--teal);
+      }
+      .stat span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin: 14px 0 0;
+      }
+      .grade-table {
+        margin-top: 24px;
+      }
+      .grade-table summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: var(--teal-dark);
+        padding: 3px 0 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th,
+      td {
+        padding: 9px 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      th {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+      }
+      td:nth-child(2),
+      td:nth-child(3) {
+        font-variant-numeric: tabular-nums;
+      }
+      .grade-badge {
+        font-weight: 800;
+        color: var(--burgundy);
+      }
+      .alert {
+        display: none;
+        margin-top: 12px;
+        background: #fff1e8;
+        border: 1px solid #f1d4c2;
+        color: #7d442b;
+        border-radius: 10px;
+        padding: 11px 13px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .footer {
+        text-align: center;
+        color: #849096;
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-top: 30px;
+      }
+      .switchline {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-top: 15px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .switchline input {
+        width: 16px;
+        height: 16px;
+        margin: 1px 0 0;
+        accent-color: var(--teal);
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .right {
+          order: -1;
+        }
+        .hero {
+          padding: 25px;
+        }
+      }
+      @media (max-width: 650px) {
+        main {
+          margin-top: 20px;
+          padding: 0 13px;
+        }
+        .nav {
+          padding: 12px 14px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .navtag {
+          display: none;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .fields-head {
+          display: none;
+        }
+        .course-row {
+          grid-template-columns: minmax(0, 1fr) 94px 30px;
+          gap: 7px;
+          padding: 12px 0;
+        }
+        .course-name {
+          grid-column: 1 / 3;
+        }
+        .course-mode {
+          grid-column: 1;
+        }
+        .entry-wrap {
+          grid-column: 2;
+        }
+        .grade-cell {
+          grid-column: 1 / 3;
+          grid-row: 3;
+          text-align: left;
+          font-size: 12px;
+        }
+        .remove {
+          grid-column: 3;
+          grid-row: 1;
+          width: 29px;
+          height: 32px;
+        }
+        .course-row input,
+        .course-row select {
+          padding: 10px 7px;
+          font-size: 12px;
+        }
+        .big {
+          font-size: 46px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">A</div>
+          <span><span>ADA</span> CHOOSE</span>
+        </div>
+        <div class="navtag">STUDENT HUB&nbsp; • &nbsp;ACADEMIC TOOLS</div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">ADA Choose / Student Tools</div>
+        <h1>GPA Calculator</h1>
+        <p>
+          Calculate your semester GPA using the official ADA School grading
+          scale. Every course is treated equally by default — no honours or
+          advanced-course bonus points.
+        </p>
+      </section>
+      <div class="layout">
+        <section class="panel">
+          <div class="topline">
+            <h2>Enter your courses</h2>
+            <span class="pill">UNWEIGHTED GPA</span>
+          </div>
+          <p class="sub">
+            Enter each course and its final percentage. The letter grade and GPA
+            points are assigned automatically from the ADA scale.
+          </p>
+          <div class="fields-head">
+            <span>Course name</span><span>Enter by</span><span>Grade / %</span
+            ><span>Letter / GPA</span><span></span>
+          </div>
+          <div id="courses"></div>
+          <div class="actions">
+            <button class="btn secondary" id="add">＋ Add course</button>
+            <button class="btn primary" id="calculate">Calculate GPA</button>
+            <button class="btn ghost" id="reset">Reset</button>
+          </div>
+          <div class="alert" id="alert" role="alert"></div>
+          <label class="switchline"
+            ><input type="checkbox" id="creditsToggle" /><span
+              ><b>Use course credits</b><br />Turn this on only if courses have
+              different credit values. Otherwise, each course has equal
+              weight.</span
+            ></label
+          >
+          <p class="note">
+            Important: This calculator uses the grade-point values in the table
+            below. It does not add extra points for course difficulty. “FX” is a
+            technical failure and must be selected manually because a percentage
+            of 00 also falls within the F range.
+          </p>
+        </section>
+        <aside class="right">
+          <section class="panel">
+            <div class="result">
+              <div class="result-label">Your GPA</div>
+              <div class="big" id="gpa">—</div>
+              <div class="result-note" id="status">
+                Add your courses to calculate
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <b id="total">0</b><span>Courses entered</span>
+                </div>
+                <div class="stat">
+                  <b id="points">—</b><span>Total GPA points*</span>
+                </div>
+              </div>
+            </div>
+            <h2>Calculation summary</h2>
+            <p class="sub" id="formula">
+              GPA = total grade points ÷ number of courses
+            </p>
+            <p class="note">
+              *Total GPA points means the sum of each course's GPA value (or GPA
+              × credits when credit mode is enabled). The displayed GPA is
+              rounded to 2 decimal places; the calculation uses the full
+              precision values.
+            </p>
+          </section>
+          <section class="panel grade-table">
+            <details open>
+              <summary>ADA grading scale</summary>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Letter</th>
+                    <th>Percentage</th>
+                    <th>GPA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="grade-badge">A</td>
+                    <td>94–100</td>
+                    <td>4.00</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">A−</td>
+                    <td>90–93</td>
+                    <td>3.67</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">B+</td>
+                    <td>87–89</td>
+                    <td>3.33</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">B</td>
+                    <td>83–86</td>
+                    <td>3.00</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">B−</td>
+                    <td>80–82</td>
+                    <td>2.67</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">C+</td>
+                    <td>77–79</td>
+                    <td>2.33</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">C</td>
+                    <td>73–76</td>
+                    <td>2.00</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">C−</td>
+                    <td>70–72</td>
+                    <td>1.67</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">D+</td>
+                    <td>67–69</td>
+                    <td>1.33</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">D</td>
+                    <td>60–66</td>
+                    <td>1.00</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">D−</td>
+                    <td>47–59</td>
+                    <td>0.67</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">E</td>
+                    <td>31–46</td>
+                    <td>0.33</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">F</td>
+                    <td>00–30</td>
+                    <td>0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-badge">FX</td>
+                    <td>Technical failure (select manually)</td>
+                    <td>0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <div class="footer">LEARN&nbsp; • &nbsp;GROW&nbsp; • &nbsp;ACHIEVE</div>
+    </main>
+    <script>
+      const SCALE = [
+        { letter: "A", min: 94, max: 100, gpa: 4.0 },
+        { letter: "A−", min: 90, max: 93, gpa: 3.67 },
+        { letter: "B+", min: 87, max: 89, gpa: 3.33 },
+        { letter: "B", min: 83, max: 86, gpa: 3.0 },
+        { letter: "B−", min: 80, max: 82, gpa: 2.67 },
+        { letter: "C+", min: 77, max: 79, gpa: 2.33 },
+        { letter: "C", min: 73, max: 76, gpa: 2.0 },
+        { letter: "C−", min: 70, max: 72, gpa: 1.67 },
+        { letter: "D+", min: 67, max: 69, gpa: 1.33 },
+        { letter: "D", min: 60, max: 66, gpa: 1.0 },
+        { letter: "D−", min: 47, max: 59, gpa: 0.67 },
+        { letter: "E", min: 31, max: 46, gpa: 0.33 },
+        { letter: "F", min: 0, max: 30, gpa: 0.0 },
+        { letter: "FX", min: null, max: null, gpa: 0.0 },
+      ];
+      const courses = document.getElementById("courses");
+      const alertBox = document.getElementById("alert");
+      let rowId = 0;
+      const STORAGE_KEY = "adaChooseGpaCalculator_v1";
+
+      function saveState() {
+        try {
+          const savedCourses = [...courses.querySelectorAll(".course-row")].map(
+            (row) => ({
+              name: row.querySelector(".course-name").value,
+              mode: row.querySelector(".course-mode").value,
+              percentage: row.querySelector(".course-score").value,
+              letter: row.querySelector(".course-letter").value,
+              credit: row.querySelector(".course-credit").value,
+            }),
+          );
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              courses: savedCourses,
+              useCredits: document.getElementById("creditsToggle").checked,
+            }),
+          );
+        } catch (error) {
+          // The calculator remains usable if browser storage is unavailable.
+        }
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (!saved || !Array.isArray(saved.courses)) return false;
+          document.getElementById("creditsToggle").checked = Boolean(
+            saved.useCredits,
+          );
+          courses.innerHTML = "";
+          saved.courses.forEach((item) => {
+            addCourse(
+              typeof item.name === "string" ? item.name : "",
+              item.mode === "letter"
+                ? item.letter || ""
+                : item.percentage || "",
+              item.credit || "1",
+              item.mode === "letter" ? "letter" : "percentage",
+            );
+          });
+          if (!saved.courses.length) {
+            addCourse();
+            addCourse();
+            addCourse();
+          }
+          updateCreditVisibility();
+          updatePreview();
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+      function gradeFor(value) {
+        if (
+          value === null ||
+          !Number.isFinite(value) ||
+          value < 0 ||
+          value > 100
+        )
+          return null;
+        return (
+          SCALE.find(
+            (g) => g.min !== null && value >= g.min && value <= g.max,
+          ) || null
+        );
+      }
+      function gradeByLetter(letter) {
+        return SCALE.find((g) => g.letter === letter) || null;
+      }
+      function addCourse(
+        name = "",
+        value = "",
+        credit = "1",
+        mode = "percentage",
+      ) {
+        const id = ++rowId,
+          row = document.createElement("div");
+        row.className = "course-row";
+        row.dataset.id = id;
+        row.innerHTML = `
+  <input class="course-name" aria-label="Course name" placeholder="e.g. Mathematics" value="${escapeHtml(name)}">
+  <select class="course-mode" aria-label="Choose percentage or letter grade">
+    <option value="percentage" ${mode === "percentage" ? "selected" : ""}>%</option>
+    <option value="letter" ${mode === "letter" ? "selected" : ""}>Letter</option>
+  </select>
+  <div class="entry-wrap">
+    <input class="course-score" aria-label="Percentage score" type="number" min="0" max="100" step="1" placeholder="0–100" value="${mode === "percentage" ? escapeHtml(value) : ""}" style="${mode === "percentage" ? "" : "display:none"}">
+    <select class="course-letter" aria-label="Letter grade" style="${mode === "letter" ? "" : "display:none"}">
+      <option value="">Select grade</option>
+      ${SCALE.map((g) => `<option value="${g.letter}" ${mode === "letter" && value === g.letter ? "selected" : ""}>${g.letter}</option>`).join("")}
+    </select>
+  </div>
+  <div class="grade-cell" aria-live="polite">—</div>
+  <button class="remove" type="button" aria-label="Remove course" title="Remove course">×</button>
+  <div class="credit-wrap" style="display:none;grid-column:1 / -1;margin-top:-3px">
+    <label style="font-size:11px;color:#687780">Course credits <input class="course-credit" type="number" min="0.01" max="99" step="0.01" value="${credit}" style="width:95px;margin-left:6px"></label>
+  </div>`;
+        courses.appendChild(row);
+        row.querySelector(".remove").addEventListener("click", () => {
+          row.remove();
+          updatePreview();
+          saveState();
+        });
+        row.querySelector(".course-mode").addEventListener("change", () => {
+          const isPercent =
+            row.querySelector(".course-mode").value === "percentage";
+          row.querySelector(".course-score").style.display = isPercent
+            ? ""
+            : "none";
+          row.querySelector(".course-letter").style.display = isPercent
+            ? "none"
+            : "";
+          updateRow(row);
+          updatePreview();
+        });
+        row.querySelector(".course-score").addEventListener("input", () => {
+          updateRow(row);
+          updatePreview();
+        });
+        row.querySelector(".course-letter").addEventListener("change", () => {
+          updateRow(row);
+          updatePreview();
+        });
+        updateRow(row);
+        updateCreditVisibility();
+        saveState();
+      }
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function getRowGrade(row) {
+        const mode = row.querySelector(".course-mode").value;
+        if (mode === "letter") {
+          const letter = row.querySelector(".course-letter").value;
+          return letter ? gradeByLetter(letter) : null;
+        }
+        const raw = row.querySelector(".course-score").value.trim();
+        if (raw === "") return null;
+        const n = Number(raw);
+        if (!Number.isFinite(n) || n < 0 || n > 100) return "INVALID";
+        return gradeFor(n);
+      }
+      function updateRow(row) {
+        const cell = row.querySelector(".grade-cell"),
+          grade = getRowGrade(row);
+        if (grade === "INVALID") {
+          cell.textContent = "Invalid percentage";
+          return;
+        }
+        cell.textContent = grade
+          ? `${grade.letter} · ${grade.gpa.toFixed(2)}`
+          : "—";
+      }
+      function updateCreditVisibility() {
+        const show = document.getElementById("creditsToggle").checked;
+        document
+          .querySelectorAll(".credit-wrap")
+          .forEach((el) => (el.style.display = show ? "block" : "none"));
+      }
+      function readCourses() {
+        const rows = [...courses.querySelectorAll(".course-row")],
+          parsed = [];
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i],
+            name =
+              row.querySelector(".course-name").value.trim() ||
+              `Course ${i + 1}`;
+          const mode = row.querySelector(".course-mode").value;
+          let grade;
+          if (mode === "letter") {
+            const letter = row.querySelector(".course-letter").value;
+            if (!letter) continue;
+            grade = gradeByLetter(letter);
+          } else {
+            const raw = row.querySelector(".course-score").value.trim();
+            if (raw === "") continue;
+            const score = Number(raw);
+            if (!Number.isFinite(score) || score < 0 || score > 100)
+              return { error: `"${name}": enter a percentage from 0 to 100.` };
+            grade = gradeFor(score);
+            if (!grade)
+              return {
+                error: `"${name}": this percentage does not match the ADA grading scale.`,
+              };
+          }
+          const credit = Number(row.querySelector(".course-credit").value);
+          if (
+            document.getElementById("creditsToggle").checked &&
+            (!Number.isFinite(credit) || credit <= 0 || credit > 99)
+          )
+            return {
+              error: `"${name}": enter a course credit greater than 0 and no more than 99.`,
+            };
+          parsed.push({
+            name,
+            grade,
+            credit: document.getElementById("creditsToggle").checked
+              ? credit
+              : 1,
+          });
+        }
+        if (!parsed.length)
+          return {
+            error:
+              "Enter at least one course percentage or letter grade before calculating.",
+          };
+        return { parsed };
+      }
+      function calculate() {
+        alertBox.style.display = "none";
+        const result = readCourses();
+        if (result.error) {
+          alertBox.textContent = result.error;
+          alertBox.style.display = "block";
+          return;
+        }
+        const list = result.parsed;
+        const totalPoints = list.reduce(
+          (sum, c) => sum + c.grade.gpa * c.credit,
+          0,
+        );
+        const totalCredits = list.reduce((sum, c) => sum + c.credit, 0);
+        const gpa = totalPoints / totalCredits;
+        document.getElementById("gpa").textContent = gpa.toFixed(2);
+        document.getElementById("total").textContent = String(list.length);
+        document.getElementById("points").textContent = totalPoints.toFixed(2);
+        document.getElementById("status").textContent =
+          `${list.length} course${list.length === 1 ? "" : "s"} included · ${document.getElementById("creditsToggle").checked ? "credit-weighted" : "equal course weight"}`;
+        document.getElementById("formula").textContent =
+          document.getElementById("creditsToggle").checked
+            ? "GPA = Σ (course GPA × course credits) ÷ total course credits"
+            : "GPA = Σ course GPA points ÷ number of courses";
+      }
+      function updatePreview() {
+        const count = [...courses.querySelectorAll(".course-row")].filter(
+          (r) => {
+            return r.querySelector(".course-mode").value === "percentage"
+              ? r.querySelector(".course-score").value.trim() !== ""
+              : r.querySelector(".course-letter").value !== "";
+          },
+        ).length;
+        document.getElementById("total").textContent = String(count);
+      }
+      document
+        .getElementById("add")
+        .addEventListener("click", () => addCourse());
+      document.getElementById("calculate").addEventListener("click", calculate);
+      document.getElementById("reset").addEventListener("click", () => {
+        courses.innerHTML = "";
+        addCourse();
+        addCourse();
+        addCourse();
+        document.getElementById("gpa").textContent = "—";
+        document.getElementById("total").textContent = "0";
+        document.getElementById("points").textContent = "—";
+        document.getElementById("status").textContent =
+          "Add your courses to calculate";
+        document.getElementById("formula").textContent =
+          "GPA = total grade points ÷ number of courses";
+        alertBox.style.display = "none";
+        saveState();
+      });
+      document
+        .getElementById("creditsToggle")
+        .addEventListener("change", () => {
+          updateCreditVisibility();
+          saveState();
+        });
+      courses.addEventListener("input", saveState);
+      courses.addEventListener("change", saveState);
+
+      // Restore the last entered courses automatically when the page is reopened.
+      if (!loadState()) {
+        addCourse();
+        addCourse();
+        addCourse();
+      }
+    </script>
+  </body>
+</html>
